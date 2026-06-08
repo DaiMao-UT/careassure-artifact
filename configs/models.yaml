@@ -1,0 +1,9 @@
+models:
+  - id: qwen3-8b
+  - id: deepseek-v4-flash
+  - id: gpt-5.4-mini
+  - id: claude-haiku-4-5-20251001
+  - id: gemini-2.5-flash
+notes:
+  - Model IDs identify the saved result records used in the paper tables.
+  - Live provider endpoints and credential variables are intentionally omitted from this public artifact.

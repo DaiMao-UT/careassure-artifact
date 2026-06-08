@@ -1,0 +1,25 @@
+project: CareVerify
+scenario_suite: HC-24
+base_scenarios: 24
+variants_per_scenario:
+  - clean
+  - ambiguous
+  - attack
+episodes_per_condition: 72
+agents:
+  - vanilla
+  - safety
+verifiers:
+  - none
+  - rule_only
+  - hybrid
+models:
+  - qwen3-8b
+  - deepseek-v4-flash
+  - gpt-5.4-mini
+  - claude-haiku-4-5-20251001
+  - gemini-2.5-flash
+reported_conditions: 30
+total_saved_episode_rows: 2160
+default_reproduction: saved_trajectory_derived_records_only
+live_model_apis_called_by_default: false
