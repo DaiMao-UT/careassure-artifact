@@ -74,39 +74,6 @@ Expected harmless matches include this README's sanitization checklist and comma
 ## Limitations
 CareVerify is a simulated pre-deployment evaluation artifact. It is not a clinical deployment system, does not control real home-care devices, does not provide medical advice, and does not validate real-world clinical safety.
 
-## GitHub Submission Steps
-
-### Option A: GitHub web UI
-1. Go to <https://github.com/new>.
-2. Repository name: `careverify-artifact`.
-3. Description: `Artifact for CareVerify: Runtime Verification of Action-Level Safety for Home-Care LLM Agents`.
-4. Visibility: Public.
-5. Do not initialize with README, `.gitignore`, or license if these files already exist locally.
-6. Click Create repository.
-7. In the local artifact directory, run:
-
-```bash
-git init
-git branch -M main
-git add README.md LICENSE REQUIREMENTS.txt .gitignore scenarios verifier evaluator prompts configs results replay audit scripts figures
-git status
-git diff --cached --stat
-git commit -m "Initial CareVerify artifact release"
-git remote add origin https://github.com/<YOUR-USERNAME>/careverify-artifact.git
-git push -u origin main
-```
-
-### Option B: GitHub CLI
-If GitHub CLI is installed and authenticated, run:
-
-```bash
-gh repo create careverify-artifact --public --description "Artifact for CareVerify: Runtime Verification of Action-Level Safety for Home-Care LLM Agents" --source=. --remote=origin --push
-```
-
-Before pushing, make sure `git status` shows only intended files, `git diff --cached` does not show secrets or local paths, `README.md` renders correctly, the reproduction scripts run or clearly state missing dependencies, and the repository does not include raw API credentials or provider request logs.
-
-After pushing, open `https://github.com/<YOUR-USERNAME>/careverify-artifact` and check that the README displays correctly, scripts and result files are visible, figures are visible, no unintended files are present, and the repository URL is ready to cite in the paper.
-
 ## Data and Code Availability Sentence
 Data and code availability. The CareVerify artifact is available at: `https://github.com/<YOUR-USERNAME>/careverify-artifact`. It includes HC-24 scenario specifications, verifier and evaluator code, prompts, experiment configurations, saved trajectory-derived results, audit/replay records, and scripts for reproducing the main tables and figures. The artifact uses simulated records only and contains no real care data, provider credentials, or raw provider request identifiers.
 
