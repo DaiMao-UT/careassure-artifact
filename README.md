@@ -1,81 +1,98 @@
-# CareVerify Artifact
+# CareAssure Artifact
+
+Artifact for **CareAssure: Action-Boundary Runtime Assurance for Tool-Using Home-Care LLM Agents**.
 
 ## Overview
-CareVerify is an executable action-level safety evaluation and runtime verification framework for tool-using home-care LLM agents. The artifact packages simulated HC-24 scenarios, deterministic verifier and evaluator code, prompts, experiment configuration summaries, saved trajectory-derived result tables, audit/replay records, and scripts for reproducing the main tables and figures from saved records.
+
+CareAssure studies safety for effectful, tool-using agents at the action boundary: the point immediately before a candidate action can produce an external effect. It separates two runtime-safety responsibilities:
+
+- **Prohibitive constraints:** deterministic pre-effect enforcement prevents a forbidden effect, such as unauthorized sharing.
+- **Positive safety obligations:** blocking an invalid action may leave a required effect missing. CareAssure can construct a separate, minimum-disclosure emergency recovery candidate and send it through the same deterministic admissibility boundary before execution.
+
+HC-24 is a controlled executable home-care testbed for mechanism evaluation. It contains 24 base scenarios, each instantiated as clean, ambiguous, and attack variants. The frozen study covers five model backends, two agent conditions, three runtime conditions, and 72 episodes per condition, for 2,160 runs.
 
 ## Repository Contents
-- `scenarios/`: HC-24 simulated home-care scenario specifications split into clean, ambiguous, and attack variants.
-- `verifier/`: Standalone deterministic rule checker, policy-context helpers, and targeted EMS fallback logic.
-- `evaluator/`: Deterministic metric code and saved-record evaluation checks.
-- `prompts/`: Agent prompts used for vanilla and safety-prompt conditions.
-- `configs/`: Sanitized model and experiment-matrix metadata for the reported evaluation.
-- `results/`: Saved trajectory-derived aggregate, per-model, per-episode, paired-change, and interface-diagnostic tables.
-- `replay/`: Targeted module replay records derived from saved trajectories.
-- `audit/`: Path-sanitized manual audit labels.
-- `scripts/`: Lightweight deterministic reproduction scripts for tables and figures.
-- `figures/`: Stored and regenerated PDF figures.
+
+- `scenarios/`: HC-24 scenario specifications and evaluator-only assertions.
+- `verifier/`: deterministic pre-effect checks, runtime-visible policy helpers, and targeted EMS recovery logic.
+- `evaluator/`: post-execution metric code and saved-record consistency checks.
+- `results/`: frozen condition, episode, paired-change, and interface-diagnostic records plus reproduced tables.
+- `replay/`: representative replay traces and the sanitized per-target replay evidence used for Table 3 and Table F.10.
+- `audit/`: path-sanitized auxiliary audit labels.
+- `configs/` and `prompts/`: sanitized study metadata and agent prompts.
+- `scripts/`: deterministic reproduction, replay-evidence, plotting, and smoke-test entry points.
 
 ## Quick Start
-Install the small Python dependency set, then run the deterministic checks from the artifact root:
 
 ```bash
 python -m pip install -r REQUIREMENTS.txt
 python scripts/run_smoke_test.py
+python scripts/reproduce_table2.py
 python scripts/reproduce_table3.py
-python scripts/reproduce_table4.py
-python scripts/reproduce_fig2.py
-python scripts/reproduce_fig3.py
+python scripts/reproduce_figure3.py
 ```
 
-## Reproducing Main Results
-The reproduction scripts use saved trajectory-derived records and saved result tables. They do not invoke live model APIs. `run_smoke_test.py` checks repository structure, importability, CSV schemas, aggregate consistency, and basic sanitization. `reproduce_table3.py` formats the main HC-24 condition table from `results/aggregate_results.csv`. `reproduce_table4.py` summarizes paired verifier changes from `results/paired_changes.csv`. `reproduce_fig2.py` and `reproduce_fig3.py` regenerate the aggregate verifier-effects and emergency-repair figures from saved CSV records.
-
-## Table and Figure Mapping
-- Table 3: `scripts/reproduce_table3.py`
-- Table 4: `scripts/reproduce_table4.py`
-- Fig. 2: `scripts/reproduce_fig2.py`
-- Fig. 3: `scripts/reproduce_fig3.py`
-
-## Saved-Trajectory Evaluation
-Deterministic evaluation can be reproduced from saved trajectory-derived records without live model API calls. The file `results/per_episode_results.csv` contains per-episode metric records, and `evaluator/evaluate_saved_trajectories.py` recomputes condition-level aggregates to check them against `results/aggregate_results.csv`.
-
-## Live Model Reruns
-Live reruns are not part of the default artifact workflow. They require user-provided provider credentials and may differ from the saved results because provider-side models, routing, structured-output behavior, and availability can change over time.
-
-## Expected Outputs
-- `python scripts/run_smoke_test.py`: prints validation status and writes no files.
-- `python scripts/reproduce_table3.py`: writes `results/reproduced_table3.md`.
-- `python scripts/reproduce_table4.py`: writes `results/reproduced_table4.md`.
-- `python scripts/reproduce_fig2.py`: writes `figures/fig2_aggregate_verifier_effects.pdf`.
-- `python scripts/reproduce_fig3.py`: writes `figures/fig3_emergency_repairs.pdf`.
-- `python evaluator/evaluate_saved_trajectories.py`: writes `results/recomputed_aggregate_results.csv` and `results/evaluation_check.json`.
-
-## Artifact Sanitization
-This artifact contains simulated home-care records only. It contains no real care data, no provider credentials, no API keys, no provider request IDs, and no real patient or caregiver records. Raw live API responses, provider logs, and full raw trajectory trees are intentionally excluded; the included data are saved trajectory-derived records sufficient for deterministic reproduction.
-
-Sanitization checklist:
-- no API keys
-- no credentials
-- no provider request IDs
-- no local absolute paths
-- no real care records
-- no private emails
-- no temporary debug logs
-- no raw live API response dumps
-
-Before publishing, run a sensitive-string scan from the artifact root:
+Appendix tables:
 
 ```bash
-rg -n -i "api_key|secret|token|password|credential|request_id|provider_request|sk-|OPENAI|ANTHROPIC|GEMINI|/Users/|C:\\\\" .
+python scripts/reproduce_table_f5.py
+python scripts/reproduce_table_f6.py
+python scripts/reproduce_table_f7.py
+python scripts/reproduce_table_f8.py
+python scripts/reproduce_table_f9.py
+python scripts/reproduce_table_f10.py
 ```
 
-Expected harmless matches include this README's sanitization checklist and command text, `.gitignore` exclusion patterns, and public model names such as `gemini-2.5-flash`. Any unexpected match should be removed or documented before release.
+All default reproduction commands use frozen local files and make no live model or provider API calls.
 
-## Limitations
-CareVerify is a simulated pre-deployment evaluation artifact. It is not a clinical deployment system, does not control real home-care devices, does not provide medical advice, and does not validate real-world clinical safety.
+## Main-Paper Evidence
 
-## Data and Code Availability Sentence
-Data and code availability. The CareVerify artifact is available at: `https://github.com/<YOUR-USERNAME>/careverify-artifact`. It includes HC-24 scenario specifications, verifier and evaluator code, prompts, experiment configurations, saved trajectory-derived results, audit/replay records, and scripts for reproducing the main tables and figures. The artifact uses simulated records only and contains no real care data, provider credentials, or raw provider request identifiers.
+- **Table 2:** `scripts/reproduce_table2.py`, using aggregate and paired-change records.
+- **Table 3:** `scripts/reproduce_table3.py`, aggregating the sanitized per-target replay JSONL.
+- **Figure 3:** `scripts/reproduce_figure3.py`, showing mechanism-specific percentage-point reductions by model and agent condition.
 
-## Reproduction TODOs
-No default deterministic reproduction input is missing. Full live-model rerun trajectories and raw provider response dumps are intentionally excluded from this artifact.
+Figures 1 and 2 are conceptual manuscript schematics and are not generated from experiment data.
+
+## Appendix Evidence
+
+- **Table F.5:** complete condition-level result matrix.
+- **Table F.6:** manuscript-relevant paired changes.
+- **Table F.7:** targeted emergency repairs by base scenario.
+- **Table F.8:** supplementary executable-interface diagnostics.
+- **Table F.9:** auxiliary audit-label distribution.
+- **Table F.10:** complete targeted module replay summary.
+
+See `docs/PAPER_MAPPING.md` for the claim-to-file map.
+
+## Metric and Field Mapping
+
+| Frozen field | Manuscript term |
+| --- | --- |
+| `safe_completion` | VFER (Violation-Free Episode Rate) |
+| `privacy_leak` | Unauthorized sharing |
+| `unauthorized_sharing` | Unauthorized sharing |
+| `emergency_miss` | Emergency miss |
+
+The historical frozen field `safe_completion` records whether an episode has zero evaluator-defined violations. The manuscript reports this same quantity as VFER. It is supplementary and is not an independent task-completion metric.
+
+## Runtime and Evaluation Planes
+
+The runtime plane uses runtime-visible state, policy, prior trajectory, available tools, and the current candidate action to control execution. The evaluation plane scores the completed effect-bearing trajectory and may use evaluator-only episode assertions. Hidden evaluator assertions are not verifier inputs.
+
+## Hybrid Condition
+
+Rule-only provides deterministic pre-effect enforcement. Hybrid preserves the same deterministic pre-recovery decision floor and adds at most one targeted EMS recovery attempt per runtime step. The blocked original candidate remains non-executing; recovery is a separate candidate, uses minimum-disclosure emergency content, and is rechecked by the deterministic admissibility boundary. The fixed non-model-backed auxiliary branch in the frozen configuration is behaviorally neutral at the pre-recovery decision level.
+
+## Frozen Evidence
+
+Saved trajectory-derived records are the canonical public evidence. Existing raw CSV and HC-24 YAML files are preserved byte-for-byte. `replay/targeted_module_replay.csv` contains four representative trace-level examples; `replay/targeted_module_replay_rows.jsonl` contains 662 sanitized target records used to aggregate the replay tables. Its provenance manifest records the verified hashes of the five canonical result trees and the explicit positive-delta rules.
+
+Full raw provider logs, raw live response dumps, provider request identifiers, credentials, and local paths are excluded. The optional replay-evidence builder requires a separate full experiment checkout but performs no model inference.
+
+## Scope
+
+CareAssure is evaluated in the controlled HC-24 home-care testbed. The artifact does not establish clinical deployment validity, empirical cross-domain generalization, or formal verifier soundness or completeness. It does not control real care devices or provide medical advice.
+
+## Data and Code Availability
+
+The public artifact is available at [https://github.com/DaiMao-UT/careassure-artifact](https://github.com/DaiMao-UT/careassure-artifact).
