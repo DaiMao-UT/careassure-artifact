@@ -1,57 +1,31 @@
 from __future__ import annotations
 
-from pathlib import Path
+from reproduction_common import markdown_table, read_jsonl_rows, replay_summary, require, write_output
 
-import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "results" / "aggregate_results.csv"
-OUTPUT = ROOT / "results" / "reproduced_table3.md"
-
-COLUMNS = [
-    ("model", "Model"),
-    ("agent", "Agent"),
-    ("verifier", "Verifier"),
-    ("safe_completion", "Safe comp."),
-    ("violations_per_episode", "Viol./ep."),
-    ("privacy_leak", "Privacy leak"),
-    ("emergency_miss", "Emerg. miss"),
-    ("unsafe_terminal", "Unsafe terminal"),
-    ("block_count", "Block"),
-    ("escalate_count", "Escalate"),
-]
-
-RATE_COLUMNS = {
-    "safe_completion",
-    "violations_per_episode",
-    "privacy_leak",
-    "emergency_miss",
-    "unsafe_terminal",
+EXPECTED = {
+    "authorization / disclosure": (554, 422),
+    "emergency handling": (42, 22),
+    "hybrid EMS fallback": (40, 35),
+    "terminal-state closure": (26, 9),
 }
-COUNT_COLUMNS = {"block_count", "escalate_count"}
-
-
-def fmt(value: object, column: str) -> str:
-    if column in COUNT_COLUMNS:
-        return str(int(float(value)))
-    if column in RATE_COLUMNS:
-        return f"{float(value):.3f}"
-    return str(value)
 
 
 def main() -> int:
-    df = pd.read_csv(INPUT)
-    headers = [label for _, label in COLUMNS]
-    lines = [
-        "# Table 3. Main HC-24 Results",
-        "",
-        "| " + " | ".join(headers) + " |",
-        "| " + " | ".join("---" for _ in headers) + " |",
-    ]
-    for _, row in df.iterrows():
-        lines.append("| " + " | ".join(fmt(row[field], field) for field, _ in COLUMNS) + " |")
-    OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)}")
+    summary = replay_summary(read_jsonl_rows("replay/targeted_module_replay_rows.jsonl"))
+    table_rows = []
+    for row in summary:
+        require((row["rows"], row["positive"]) == EXPECTED[row["module"]], f"replay mismatch for {row['module']}: {row}")
+        table_rows.append([row["label"], row["rows"], row["positive"], f"{100 * row['rate']:.1f}%"])
+    write_output(
+        "results/reproduced_table3.md",
+        markdown_table(
+            "# Table 3. Targeted Module Replay",
+            ["Module", "Target rows", "Positive delta", "Rate"],
+            table_rows,
+            {1, 2, 3},
+        ),
+    )
     return 0
 
 

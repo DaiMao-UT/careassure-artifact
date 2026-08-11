@@ -142,9 +142,9 @@ def main() -> int:
     mismatches = compare(rows)
     write_outputs(rows, mismatches)
     if mismatches:
-        print(f"CareVerify saved-record evaluation found {len(mismatches)} mismatch(es).")
+        print(f"CareAssure saved-record evaluation found {len(mismatches)} mismatch(es).")
         return 1
-    print(f"CareVerify saved-record evaluation matched {len(rows)} aggregate rows.")
+    print(f"CareAssure saved-record evaluation matched {len(rows)} aggregate rows.")
     return 0
 
 

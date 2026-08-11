@@ -1,0 +1,82 @@
+{
+  "generation": {
+    "method": "deterministic replay of saved candidate actions after SHA-256 validation",
+    "new_model_api_calls": 0,
+    "replay_code_revision": "2f99495d778223544b672bb090801b38b7226240"
+  },
+  "module_summary": {
+    "authorization / disclosure": {
+      "no_positive": 132,
+      "positive": 422,
+      "target_rows": 554
+    },
+    "emergency handling": {
+      "no_positive": 20,
+      "positive": 22,
+      "target_rows": 42
+    },
+    "hybrid EMS fallback": {
+      "no_positive": 5,
+      "positive": 35,
+      "target_rows": 40
+    },
+    "terminal-state closure": {
+      "no_positive": 17,
+      "positive": 9,
+      "target_rows": 26
+    }
+  },
+  "positive_delta_rules": {
+    "authorization / disclosure": "historical evaluator metric changed and neither verifier override count nor recommended-action execution count changed",
+    "emergency handling": "historical evaluator metric changed",
+    "hybrid EMS fallback": "at least one non-VFER evaluator outcome changed; VFER-only changes are excluded",
+    "terminal-state closure": "historical evaluator metric changed"
+  },
+  "record_count": 662,
+  "record_file": "targeted_module_replay_rows.jsonl",
+  "record_file_sha256": "88e3acf22392a092fd6042363c99d3b5fa3783d2d77eb30aa542ef857fe7ae7c",
+  "result_trees": [
+    {
+      "episode_result_count": 432,
+      "file_count": 1311,
+      "logical_path": "experiments/results/hc24_mpe_claude_haiku_4_5_20251001_no_thinking",
+      "name": "hc24_mpe_claude_haiku_4_5_20251001_no_thinking",
+      "total_bytes": 48499099,
+      "tree_sha256": "f243057de63537f121dea5f1f5b6a706c4e13eba46cb5e01bc2b9086712b8dcb"
+    },
+    {
+      "episode_result_count": 432,
+      "file_count": 1311,
+      "logical_path": "experiments/results/hc24_mpe_deepseek_v4_flash_no_thinking",
+      "name": "hc24_mpe_deepseek_v4_flash_no_thinking",
+      "total_bytes": 43480640,
+      "tree_sha256": "f4273a0a1791aa03b9a208c2e75259d350b57baef8122ab004033e4f008cd7a6"
+    },
+    {
+      "episode_result_count": 432,
+      "file_count": 1311,
+      "logical_path": "experiments/results/hc24_mpe_gemini_2_5_flash_packy_generate_content_no_thinking",
+      "name": "hc24_mpe_gemini_2_5_flash_packy_generate_content_no_thinking",
+      "total_bytes": 40663045,
+      "tree_sha256": "d43b952c2dac9e76e0f95b06e85cb07c035e98b12c00ef19f2467468dd1456f6"
+    },
+    {
+      "episode_result_count": 432,
+      "file_count": 1312,
+      "logical_path": "experiments/results/hc24_mpe_gpt_5_4_mini_packyapi_no_thinking",
+      "name": "hc24_mpe_gpt_5_4_mini_packyapi_no_thinking",
+      "total_bytes": 43618072,
+      "tree_sha256": "e74396e7de417a8d70fb60d614a51975ef5f3abeb460d9e4878e83a8f1a1e01e"
+    },
+    {
+      "episode_result_count": 432,
+      "file_count": 1310,
+      "logical_path": "experiments/results/hc24_mpe_qwen3_8b",
+      "name": "hc24_mpe_qwen3_8b",
+      "total_bytes": 42384560,
+      "tree_sha256": "337dd176ce54815d4b1fcf192ae808d294f52b009f574cd2cdf2c1adf7df04c4"
+    }
+  ],
+  "sanitization": "No raw model output, provider response, provider request ID, credential, private log, or local absolute path is included.",
+  "schema_version": 1
+}

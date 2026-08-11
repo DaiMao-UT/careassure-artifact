@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the associated manuscript."
+title: "CareAssure: Action-Boundary Runtime Assurance for Tool-Using Home-Care LLM Agents"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Qilin
+  - family-names: Wei
+    given-names: Jiafu
+  - family-names: Liu
+    given-names: Jingya
+  - family-names: Lin
+    given-names: Guoheng
+  - family-names: Xia
+    given-names: Zicheng
+  - family-names: Yin
+    given-names: Bo
+repository-code: "https://github.com/DaiMao-UT/careassure-artifact"

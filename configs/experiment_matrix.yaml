@@ -1,4 +1,4 @@
-project: CareVerify
+project: CareAssure
 scenario_suite: HC-24
 base_scenarios: 24
 variants_per_scenario:
